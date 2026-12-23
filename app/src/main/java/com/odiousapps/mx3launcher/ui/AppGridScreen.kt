@@ -291,7 +291,8 @@ private fun checkSoundbarWake(
         // .inputStream throws for non-2xx (error bodies come from .errorStream).
         val responseCode = connection.responseCode
         val result = if (responseCode in 200..299) {
-            connection.inputStream.use { it.readBytes() } // drain, result unneeded
+            // Drain the body so the connection can be reused; contents unneeded.
+            connection.inputStream.use { val _ = it.readBytes() }
             android.util.Log.i(TAG, "Wake request to $url succeeded ($responseCode)")
             null
         } else {
