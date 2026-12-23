@@ -20,7 +20,9 @@ plugins {
 android {
     namespace = "com.odiousapps.mx3launcher"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     buildFeatures {
